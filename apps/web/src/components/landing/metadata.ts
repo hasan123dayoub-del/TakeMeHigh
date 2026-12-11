@@ -35,7 +35,8 @@ export async function landingMetadata(): Promise<Metadata> {
     title: { absolute: title },
     applicationName: name,
     metadataBase: new URL(origin),
-    ...og({ title, description: site?.office.about || tagline, url: `${origin}/`, image: site?.office.heroImageUrl, name, locale }),
+    // LANDING_OG_IMAGE overrides the hero photo in link previews (the public demo uses /og-image.jpg)
+    ...og({ title, description: site?.office.about || tagline, url: `${origin}/`, image: process.env.LANDING_OG_IMAGE || site?.office.heroImageUrl, name, locale }),
   };
 }
 
