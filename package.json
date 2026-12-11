@@ -40,5 +40,12 @@
     "bcrypt@6.0.0": true,
     "@scarf/scarf": false,
     "@parcel/watcher": false
+  },
+  "overrides": {
+    "unzipper": "^0.12.4",
+    "uuid": "^11.1.1",
+    "glob": "^14.0.6",
+    "minimatch@>=7.0.0": "^11.0.12",
+    "effect": "^3.22.6"
   }
 }
