@@ -1,0 +1,15 @@
+# Security updates only (open-pull-requests-limit: 0 turns off routine version PRs).
+# Prisma 8 is a new ORM with no compatibility layer (every query must be rewritten),
+# so its major versions are ignored until that migration is planned on its own.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    ignore:
+      - dependency-name: "prisma"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@prisma/*"
+        update-types: ["version-update:semver-major"]
