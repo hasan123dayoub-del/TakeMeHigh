@@ -324,9 +324,15 @@ describe('Bookings, seats, documents and payments (4.10 – 4.13)', () => {
   });
 
   it('RPT-04: monthly statistics per currency, Admin only', async () => {
+    // The seeded USD bookings are dated days before the run, so early in January they
+    // fall in last year: ask for the year that holds them, not always the current one.
+    const usd = await ctx.prisma.booking.findFirstOrThrow({
+      where: { currencyCode: 'USD', confirmedAt: { not: null } },
+      orderBy: { confirmedAt: 'desc' },
+    });
     const res = await ctx
       .http(ctx.tokens.admin)
-      .get('/stats?period=month')
+      .get(`/stats?period=month&year=${usd.confirmedAt!.getUTCFullYear()}`)
       .expect(200);
     expect(res.body.series.length).toBeGreaterThanOrEqual(12);
     expect(Object.keys(res.body.totals)).toEqual(
